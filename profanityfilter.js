@@ -34,11 +34,15 @@ class ProfanityFilter {
         {
           opcode: 'filter_words',
           blockType: Scratch.BlockType.REPORTER,
-          text: 'Filter profanity from [GIVEN_VAL]',
+          text: 'Filter profanity from [GIVEN_VAL] and replace it with [REPLACE_VAL]',
           arguments: {
             GIVEN_VAL: {
               type: Scratch.ArgumentType.STRING,
               defaultValue: ''
+            },
+            REPLACE_VAL: {
+              type: Scratch.ArgumentType.STRING,
+              defaultValue: '*'
             }
           }
         }
@@ -56,7 +60,8 @@ class ProfanityFilter {
 
   async filter_words(args) {
       const given_str = String(args.GIVEN_VAL);
-      const result = await this.getW('https://www.purgomalum.com/service/json?text=' + given_str + '&fill_text=%20');
+      const replace_val = String(args.REPLACE_VAL);
+      const result = await this.getW('https://www.purgomalum.com/service/json?text=' + given_str + '&fill_text=' + replace_val);
       return JSON.stringify(result);
   };
 };
